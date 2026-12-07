@@ -6,7 +6,10 @@ import (
 	"net"
 	"os"
 	"os/exec"
+	"os/signal"
 	"strconv"
+	"sync"
+	"syscall"
 	"time"
 
 	"github.com/devsy-org/devsy-provider-aws/pkg/aws"
@@ -15,6 +18,8 @@ import (
 	"github.com/spf13/cobra"
 	gossh "golang.org/x/crypto/ssh"
 )
+
+const tunnelStopTimeout = 5 * time.Second
 
 // CommandCmd holds the cmd flags.
 type CommandCmd struct{}
@@ -43,6 +48,10 @@ func (cmd *CommandCmd) Run(ctx context.Context, providerAws *aws.AwsProvider) er
 		return fmt.Errorf("command environment variable is missing")
 	}
 
+	// Without this, a signal exits before the deferred strategy Close stops the tunnel.
+	ctx, stop := signal.NotifyContext(ctx, os.Interrupt, syscall.SIGTERM, syscall.SIGHUP)
+	defer stop()
+
 	privateKey, err := ssh.GetPrivateKeyRawBase(providerAws.Config.MachineFolder)
 	if err != nil {
 		return fmt.Errorf("load private key: %w", err)
@@ -65,13 +74,24 @@ func (cmd *CommandCmd) Run(ctx context.Context, providerAws *aws.AwsProvider) er
 		return err
 	}
 
-	return ssh.Run(ctx, ssh.RunOptions{
+	// Closing the client unblocks ssh.Run if the remote ignores the forwarded SIGINT.
+	stopOnSignal := context.AfterFunc(ctx, func() {
+		stop()
+		_ = client.Close()
+	})
+	defer stopOnSignal()
+
+	err = ssh.Run(ctx, ssh.RunOptions{
 		Client:  client,
 		Command: command,
 		Stdin:   os.Stdin,
 		Stdout:  os.Stdout,
 		Stderr:  os.Stderr,
 	})
+	if ctx.Err() != nil {
+		return context.Cause(ctx)
+	}
+	return err
 }
 
 // ConnectionStrategy defines how to connect to an EC2 instance.
@@ -214,21 +234,27 @@ func (s *SessionManagerStrategy) Connect(
 
 // TunnelManager manages AWS CLI tunnel processes.
 type TunnelManager struct {
-	cmd    *exec.Cmd
-	port   int
-	cancel context.CancelFunc
+	cmd         *exec.Cmd
+	exited      chan struct{}
+	closeOnce   sync.Once
+	closeErr    error
+	port        int
+	stopTimeout time.Duration
 }
 
 func (t *TunnelManager) Start(ctx context.Context, args []string) error {
-	cancelCtx, cancel := context.WithCancel(ctx)
-	t.cancel = cancel
 	// args are internally built tunnel arguments for the fixed "aws" CLI.
 	//nolint:gosec // fixed binary, internal args
-	t.cmd = exec.CommandContext(cancelCtx, "aws", args...)
+	t.cmd = exec.Command("aws", args...)
+	setTunnelProcessGroup(t.cmd)
 	if err := t.cmd.Start(); err != nil {
-		cancel()
 		return fmt.Errorf("start tunnel: %w", err)
 	}
+	t.exited = make(chan struct{})
+	go func() {
+		_ = t.cmd.Wait()
+		close(t.exited)
+	}()
 
 	timeoutCtx, cancelFn := context.WithTimeout(ctx, 30*time.Second)
 	defer cancelFn()
@@ -248,13 +274,17 @@ func (t *TunnelManager) Address() string {
 }
 
 func (t *TunnelManager) Close() error {
-	if t.cancel != nil {
-		t.cancel()
-	}
-	if t.cmd != nil && t.cmd.Process != nil {
-		return t.cmd.Process.Kill()
-	}
-	return nil
+	t.closeOnce.Do(func() {
+		if t.cmd == nil || t.cmd.Process == nil {
+			return
+		}
+		timeout := t.stopTimeout
+		if timeout == 0 {
+			timeout = tunnelStopTimeout
+		}
+		t.closeErr = stopTunnel(t.cmd, t.exited, timeout)
+	})
+	return t.closeErr
 }
 
 // selectStrategy chooses the appropriate connection strategy based on config.
