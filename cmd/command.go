@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"net"
 	"os"
@@ -202,20 +203,10 @@ func (s *SessionManagerStrategy) Connect(
 	s.tunnel = &TunnelManager{port: port}
 	started := time.Now()
 	err = s.tunnel.Start(ctx, args)
-	fields := []any{
-		"component", "provider",
-		"provider", "aws",
-		"aws_step", "ssm.start_session",
-		"duration_ms", time.Since(started).Milliseconds(),
-	}
-	if instance.InstanceID != "" {
-		fields = append(fields, "instance_id", instance.InstanceID)
-	}
+	logSSMStartSession(instance.InstanceID, started, err)
 	if err != nil {
-		log.Errorw("AWS operation failed", fields...)
 		return nil, fmt.Errorf("%s: %w", s.name, err)
 	}
-	log.Debugw("AWS operation completed", fields...)
 
 	client, err := ssh.NewSSHClient("devsy", s.tunnel.Address(), privateKey)
 	if err != nil {
@@ -225,6 +216,11 @@ func (s *SessionManagerStrategy) Connect(
 	s.client = client
 	return client, nil
 }
+
+var (
+	errTunnelStart        = errors.New("start tunnel")
+	errTunnelPortNotReady = errors.New("tunnel port not ready")
+)
 
 // TunnelManager manages AWS CLI tunnel processes.
 type TunnelManager struct {
@@ -241,7 +237,7 @@ func (t *TunnelManager) Start(ctx context.Context, args []string) error {
 	t.cmd = exec.CommandContext(cancelCtx, "aws", args...)
 	if err := t.cmd.Start(); err != nil {
 		cancel()
-		return fmt.Errorf("start tunnel: %w", err)
+		return fmt.Errorf("%w: %w", errTunnelStart, err)
 	}
 
 	timeoutCtx, cancelFn := context.WithTimeout(ctx, 30*time.Second)
@@ -249,7 +245,7 @@ func (t *TunnelManager) Start(ctx context.Context, args []string) error {
 
 	if err := waitForPort(timeoutCtx, t.Address()); err != nil {
 		_ = t.Close()
-		return fmt.Errorf("tunnel port not ready: %w", err)
+		return fmt.Errorf("%w: %w", errTunnelPortNotReady, err)
 	}
 	return nil
 }
@@ -280,6 +276,29 @@ func (cmd *CommandCmd) selectStrategy(config *options.Options) ConnectionStrateg
 		return &SessionManagerStrategy{}
 	}
 	return &DirectSSHStrategy{}
+}
+
+func logSSMStartSession(instanceID string, started time.Time, err error) {
+	fields := []any{
+		"component", "provider",
+		"provider", "aws",
+		"aws_step", "ssm.start_session",
+		"duration_ms", time.Since(started).Milliseconds(),
+	}
+	if instanceID != "" {
+		fields = append(fields, "instance_id", instanceID)
+	}
+	if err == nil {
+		log.Debugw("AWS operation completed", fields...)
+		return
+	}
+	if errors.Is(err, errTunnelStart) || errors.Is(err, errTunnelPortNotReady) {
+		fields = append(fields,
+			"error_code", aws.ErrorCodeSSMUnreachable,
+			"remediation", aws.RemediationSSMUnreachable,
+		)
+	}
+	log.Errorw("AWS operation failed", fields...)
 }
 
 func waitForPort(ctx context.Context, addr string) error {

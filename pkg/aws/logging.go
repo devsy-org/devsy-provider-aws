@@ -8,6 +8,13 @@ import (
 	"github.com/devsy-org/devsy/pkg/log"
 )
 
+// SSM tunnel failures come from the local AWS CLI process, not from API errors,
+// so callers on the tunnel path need these values directly.
+const (
+	ErrorCodeSSMUnreachable   = "aws_ssm_unreachable"
+	RemediationSSMUnreachable = "Check the instance SSM agent, permissions, and network access."
+)
+
 func awsErrorCode(err error) (string, string) {
 	var apiErr smithy.APIError
 	if !errors.As(err, &apiErr) {
@@ -25,7 +32,7 @@ func awsErrorCode(err error) (string, string) {
 	case "InvalidSubnetID.NotFound", "InvalidSubnet.Conflict", "InvalidSubnet.Range":
 		return "aws_subnet_misconfigured", "Check the configured subnet and region."
 	case "TargetNotConnected":
-		return "aws_ssm_unreachable", "Check the instance SSM agent, permissions, and network access."
+		return ErrorCodeSSMUnreachable, RemediationSSMUnreachable
 	default:
 		return "", ""
 	}
