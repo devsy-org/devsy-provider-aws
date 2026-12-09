@@ -38,14 +38,12 @@ func Create(ctx context.Context, cfg aws.Config, providerAws *AwsProvider) (Mach
 	svc := ec2.NewFromConfig(cfg)
 
 	log.Debugf("launching EC2 instance")
-	result, err := svc.RunInstances(ctx, instance)
+	result, instanceID, err := runInstances(ctx, svc, instance, opts.MachineID)
 	if err != nil {
 		cleanupVolume()
 		return Machine{}, err
 	}
-	log.Debugf("EC2 instance launched: %s", *result.Instances[0].InstanceId)
-
-	instanceID := aws.ToString(result.Instances[0].InstanceId)
+	log.Debugf("EC2 instance launched: %s", instanceID)
 
 	terminate := func() {
 		terminateOnCleanup(providerAws, instanceID)
@@ -70,6 +68,27 @@ func Create(ctx context.Context, cfg aws.Config, providerAws *AwsProvider) (Mach
 
 	log.Debugf("instance %s created", machine.InstanceID)
 	return machine, nil
+}
+
+func runInstances(
+	ctx context.Context,
+	svc *ec2.Client,
+	input *ec2.RunInstancesInput,
+	machineID string,
+) (*ec2.RunInstancesOutput, string, error) {
+	started := time.Now()
+	result, err := svc.RunInstances(ctx, input)
+	instanceID := ""
+	if err == nil && len(result.Instances) > 0 {
+		instanceID = aws.ToString(result.Instances[0].InstanceId)
+	}
+	logAWSStep(awsStep{
+		operation:  "ec2.run_instances",
+		machineID:  machineID,
+		instanceID: instanceID,
+		started:    started,
+	}, err)
+	return result, instanceID, err
 }
 
 // precreateDataVolume creates the volume before launch so its ID can be embedded

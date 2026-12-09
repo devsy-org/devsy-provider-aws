@@ -11,6 +11,7 @@ import (
 
 	"github.com/devsy-org/devsy-provider-aws/pkg/aws"
 	"github.com/devsy-org/devsy-provider-aws/pkg/options"
+	"github.com/devsy-org/devsy/pkg/log"
 	"github.com/devsy-org/devsy/pkg/ssh"
 	"github.com/spf13/cobra"
 	gossh "golang.org/x/crypto/ssh"
@@ -199,9 +200,22 @@ func (s *SessionManagerStrategy) Connect(
 	}
 
 	s.tunnel = &TunnelManager{port: port}
-	if err := s.tunnel.Start(ctx, args); err != nil {
+	started := time.Now()
+	err = s.tunnel.Start(ctx, args)
+	fields := []any{
+		"component", "provider",
+		"provider", "aws",
+		"aws_step", "ssm.start_session",
+		"duration_ms", time.Since(started).Milliseconds(),
+	}
+	if instance.InstanceID != "" {
+		fields = append(fields, "instance_id", instance.InstanceID)
+	}
+	if err != nil {
+		log.Errorw("AWS operation failed", fields...)
 		return nil, fmt.Errorf("%s: %w", s.name, err)
 	}
+	log.Debugw("AWS operation completed", fields...)
 
 	client, err := ssh.NewSSHClient("devsy", s.tunnel.Address(), privateKey)
 	if err != nil {

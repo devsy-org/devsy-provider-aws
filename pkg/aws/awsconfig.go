@@ -188,7 +188,7 @@ func executeCredentialCommand(
 	ctx context.Context,
 	command string,
 ) (aws.Credentials, error) {
-	log.Debugf("using custom credential command: %s", command)
+	log.Debug("using custom credential command")
 	ctx, cancel := context.WithTimeout(ctx, 30*time.Second)
 	defer cancel()
 
@@ -202,7 +202,7 @@ func executeCredentialCommand(
 		if ctx.Err() == context.DeadlineExceeded {
 			return aws.Credentials{}, fmt.Errorf("credential command timed out after 30s")
 		}
-		return aws.Credentials{}, fmt.Errorf("run command %q: %w", command, err)
+		return aws.Credentials{}, fmt.Errorf("run credential command: %w", err)
 	}
 
 	var creds aws.Credentials
