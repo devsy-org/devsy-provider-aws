@@ -20,7 +20,7 @@ func NewRootCmd() *cobra.Command {
 		SilenceUsage:  true,
 
 		PersistentPreRunE: func(cobraCmd *cobra.Command, args []string) error {
-			cfg, err := loggingConfig(os.Getenv("DEVSY_LOG_LEVEL"), os.Getenv("DEVSY_LOG_FORMAT"))
+			cfg, err := loggingConfigFromEnv()
 			if err != nil {
 				log.Init(log.Config{DefaultLevel: log.LevelInfoName, Format: "json"})
 				return err
@@ -32,6 +32,16 @@ func NewRootCmd() *cobra.Command {
 	}
 
 	return awsCmd
+}
+
+// loggingConfigFromEnv keeps the pre-rollout DEVSY_DEBUG=true switch working, since Core
+// still exports it to providers. An explicit DEVSY_LOG_LEVEL always wins.
+func loggingConfigFromEnv() (log.Config, error) {
+	level := os.Getenv("DEVSY_LOG_LEVEL")
+	if level == "" && os.Getenv("DEVSY_DEBUG") == "true" {
+		level = log.LevelDebugName
+	}
+	return loggingConfig(level, os.Getenv("DEVSY_LOG_FORMAT"))
 }
 
 func loggingConfig(level, format string) (log.Config, error) {

@@ -106,7 +106,8 @@ the GUI application.
 
 The provider writes diagnostics to stderr as JSON by default. `DEVSY_LOG_LEVEL`
 selects `error`, `warn`, `info`, `debug`, or `trace`. Standalone invocations
-default to `info`. Devsy passes its effective level to the provider.
+default to `info`. Devsy passes its effective level to the provider. When
+`DEVSY_LOG_LEVEL` is unset, `DEVSY_DEBUG=true` selects `debug`.
 `DEVSY_LOG_FORMAT` accepts `json`, `text`, `plain`, `logfmt`, or `auto`.
 For provider processes, `auto` selects JSON. Invalid values stop the command
 before AWS resources are changed.
