@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.46](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.45...v1.4.46) (2026-12-09)
+
+
+### Bug Fixes
+
+* **log:** emit aws_ssm_unreachable hint on SSM tunnel failures ([#176](https://github.com/devsy-org/devsy-provider-aws/issues/176)) ([3bfa1a5](https://github.com/devsy-org/devsy-provider-aws/commit/3bfa1a5fe9b8e31014d9069fcfd7dc6b5eec9e6d))
+
 ## [1.4.45](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.44...v1.4.45) (2026-12-09)
 
 
