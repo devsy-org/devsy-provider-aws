@@ -2,7 +2,6 @@ package aws
 
 import (
 	"context"
-	"log/slog"
 	"os"
 	"testing"
 
@@ -10,6 +9,7 @@ import (
 	"github.com/devsy-org/devsy/pkg/log"
 	"github.com/stretchr/testify/assert"
 	"github.com/stretchr/testify/require"
+	"go.uber.org/zap/zapcore"
 )
 
 const (
@@ -92,7 +92,7 @@ func TestBuildConfigOptionsCredentialPrecedence(t *testing.T) {
 }
 
 func TestCredentialCommandFailureDoesNotExposeCommand(t *testing.T) {
-	logs := log.InitTestObserved(t, slog.LevelDebug)
+	logs := log.InitTestObserved(t, zapcore.DebugLevel)
 	canary := t.Name()
 	_, err := executeCredentialCommand(context.Background(), "unused="+canary+"; exit 1")
 	require.Error(t, err)

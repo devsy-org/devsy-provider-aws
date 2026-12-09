@@ -1,9 +1,7 @@
 package aws
 
 import (
-	"context"
 	"errors"
-	"log/slog"
 	"time"
 
 	"github.com/aws/smithy-go"
@@ -40,28 +38,28 @@ type awsStep struct {
 	started    time.Time
 }
 
-func logAWSStep(ctx context.Context, step awsStep, err error) {
+func logAWSStep(step awsStep, err error) {
 	if err == nil && !log.DebugEnabled() {
 		return
 	}
-	attrs := []slog.Attr{
-		log.AttrComponent("provider"),
-		log.AttrProvider("aws"),
-		slog.String("aws_step", step.operation),
-		log.AttrDurationMs(time.Since(step.started).Milliseconds()),
+	fields := []any{
+		"component", "provider",
+		"provider", "aws",
+		"aws_step", step.operation,
+		"duration_ms", time.Since(step.started).Milliseconds(),
 	}
 	if step.machineID != "" {
-		attrs = append(attrs, log.AttrMachineID(step.machineID))
+		fields = append(fields, "machine_id", step.machineID)
 	}
 	if step.instanceID != "" {
-		attrs = append(attrs, slog.String("instance_id", step.instanceID))
+		fields = append(fields, "instance_id", step.instanceID)
 	}
 	if err != nil {
 		if code, remediation := awsErrorCode(err); code != "" {
-			attrs = append(attrs, log.AttrErrorCode(code), slog.String("remediation", remediation))
+			fields = append(fields, "error_code", code, "remediation", remediation)
 		}
-		log.ErrorContext(ctx, "AWS operation failed", attrs...)
+		log.Errorw("AWS operation failed", fields...)
 		return
 	}
-	log.DebugContext(ctx, "AWS operation completed", attrs...)
+	log.Debugw("AWS operation completed", fields...)
 }

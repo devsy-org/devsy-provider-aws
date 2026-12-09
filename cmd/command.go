@@ -3,7 +3,6 @@ package cmd
 import (
 	"context"
 	"fmt"
-	"log/slog"
 	"net"
 	"os"
 	"os/exec"
@@ -203,20 +202,20 @@ func (s *SessionManagerStrategy) Connect(
 	s.tunnel = &TunnelManager{port: port}
 	started := time.Now()
 	err = s.tunnel.Start(ctx, args)
-	attrs := []slog.Attr{
-		log.AttrComponent("provider"),
-		log.AttrProvider("aws"),
-		slog.String("aws_step", "ssm.start_session"),
-		log.AttrDurationMs(time.Since(started).Milliseconds()),
+	fields := []any{
+		"component", "provider",
+		"provider", "aws",
+		"aws_step", "ssm.start_session",
+		"duration_ms", time.Since(started).Milliseconds(),
 	}
 	if instance.InstanceID != "" {
-		attrs = append(attrs, slog.String("instance_id", instance.InstanceID))
+		fields = append(fields, "instance_id", instance.InstanceID)
 	}
 	if err != nil {
-		log.ErrorContext(ctx, "AWS operation failed", attrs...)
+		log.Errorw("AWS operation failed", fields...)
 		return nil, fmt.Errorf("%s: %w", s.name, err)
 	}
-	log.DebugContext(ctx, "AWS operation completed", attrs...)
+	log.Debugw("AWS operation completed", fields...)
 
 	client, err := ssh.NewSSHClient("devsy", s.tunnel.Address(), privateKey)
 	if err != nil {

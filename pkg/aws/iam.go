@@ -43,40 +43,28 @@ func GetDevsyInstanceProfile(ctx context.Context, provider *AwsProvider) (string
 	if err != nil {
 		var notFound *iamtypes.NoSuchEntityException
 		if errors.As(err, &notFound) {
-			logAWSStep(
-				ctx,
-				awsStep{
-					operation: getInstanceProfileStep,
-					machineID: provider.Config.MachineID,
-					started:   started,
-				},
-				nil,
-			)
+			logAWSStep(awsStep{
+				operation: getInstanceProfileStep,
+				machineID: provider.Config.MachineID,
+				started:   started,
+			}, nil)
 		} else {
-			logAWSStep(
-				ctx,
-				awsStep{
-					operation: getInstanceProfileStep,
-					machineID: provider.Config.MachineID,
-					started:   started,
-				},
-				err,
-			)
+			logAWSStep(awsStep{
+				operation: getInstanceProfileStep,
+				machineID: provider.Config.MachineID,
+				started:   started,
+			}, err)
 		}
 		if !errors.As(err, &notFound) {
 			return "", fmt.Errorf("get instance profile %s: %w", devsyIAMResourceName, err)
 		}
 		return CreateDevsyInstanceProfile(ctx, provider)
 	}
-	logAWSStep(
-		ctx,
-		awsStep{
-			operation: getInstanceProfileStep,
-			machineID: provider.Config.MachineID,
-			started:   started,
-		},
-		nil,
-	)
+	logAWSStep(awsStep{
+		operation: getInstanceProfileStep,
+		machineID: provider.Config.MachineID,
+		started:   started,
+	}, nil)
 
 	// Reconcile policies on the existing role so config changes (e.g. a newly
 	// set KmsKeyARNForSessionManager) are applied. PutRolePolicy/AttachRolePolicy
@@ -102,15 +90,11 @@ func CreateDevsyInstanceProfile(ctx context.Context, provider *AwsProvider) (str
 
 	started := time.Now()
 	profile, err := createInstanceProfile(ctx, svc)
-	logAWSStep(
-		ctx,
-		awsStep{
-			operation: "iam.create_instance_profile",
-			machineID: provider.Config.MachineID,
-			started:   started,
-		},
-		err,
-	)
+	logAWSStep(awsStep{
+		operation: "iam.create_instance_profile",
+		machineID: provider.Config.MachineID,
+		started:   started,
+	}, err)
 	return profile, err
 }
 

@@ -1,15 +1,14 @@
 package aws
 
 import (
-	"context"
 	"errors"
 	"fmt"
-	"log/slog"
 	"testing"
 	"time"
 
 	"github.com/aws/smithy-go"
 	"github.com/devsy-org/devsy/pkg/log"
+	"go.uber.org/zap/zapcore"
 )
 
 func TestAWSErrorCode(t *testing.T) {
@@ -32,23 +31,19 @@ func TestAWSErrorCode(t *testing.T) {
 }
 
 func TestAWSStepDiagnostic(t *testing.T) {
-	logs := log.InitTestObserved(t, slog.LevelDebug)
+	logs := log.InitTestObserved(t, zapcore.DebugLevel)
 	err := &smithy.GenericAPIError{Code: "ExpiredToken", Message: "secret-value-canary"}
-	logAWSStep(
-		context.Background(),
-		awsStep{
-			operation:  "ec2.run_instances",
-			machineID:  "machine-1",
-			instanceID: "i-123",
-			started:    time.Now(),
-		},
-		err,
-	)
+	logAWSStep(awsStep{
+		operation:  "ec2.run_instances",
+		machineID:  "machine-1",
+		instanceID: "i-123",
+		started:    time.Now(),
+	}, err)
 	entries := logs.All()
 	if len(entries) != 1 {
 		t.Fatalf("got %d entries", len(entries))
 	}
-	attrs := entries[0].AttrsMap()
+	attrs := entries[0].ContextMap()
 	for key, want := range map[string]string{
 		"component":   "provider",
 		"provider":    "aws",

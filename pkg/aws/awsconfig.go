@@ -5,7 +5,6 @@ import (
 	"context"
 	"encoding/json"
 	"fmt"
-	"log/slog"
 	"net/http"
 	"os"
 	"os/exec"
@@ -198,7 +197,7 @@ func executeCredentialCommand(
 	//nolint:gosec // operator-provided credential command
 	cmd := exec.CommandContext(ctx, "sh", "-c", command)
 	cmd.Stdout = &output
-	cmd.Stderr = log.Writer(slog.LevelError)
+	cmd.Stderr = log.Writer(log.LevelError)
 	if err := cmd.Run(); err != nil {
 		if ctx.Err() == context.DeadlineExceeded {
 			return aws.Credentials{}, fmt.Errorf("credential command timed out after 30s")
