@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.45](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.44...v1.4.45) (2026-12-09)
+
+
+### Bug Fixes
+
+* **log:** restore DEVSY_DEBUG fallback for log level resolution ([#174](https://github.com/devsy-org/devsy-provider-aws/issues/174)) ([5c13d06](https://github.com/devsy-org/devsy-provider-aws/commit/5c13d063037359002d207c10a8cda07236b69cb4))
+
 ## [1.4.44](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.43...v1.4.44) (2026-10-29)
 
 
