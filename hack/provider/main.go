@@ -155,11 +155,13 @@ func newBuildConfig(version string) (*buildConfig, error) {
 
 func buildProvider(cfg *buildConfig) Provider {
 	return Provider{
-		Name:         providerName,
-		Version:      cfg.version,
-		Description:  "Devsy on AWS Cloud",
-		Icon:         "https://raw.githubusercontent.com/devsy-org/devsy/main/desktop/src/images/aws.svg",
-		IconDark:     "https://raw.githubusercontent.com/devsy-org/devsy/main/desktop/src/images/aws_white.svg",
+		Name:        providerName,
+		Version:     cfg.version,
+		Description: "Devsy on AWS Cloud",
+		Icon: "https://raw.githubusercontent.com/devsy-org/devsy/main/desktop/src/renderer/public/icons/providers/" +
+			"aws.svg",
+		IconDark: "https://raw.githubusercontent.com/devsy-org/devsy/main/desktop/src/renderer/public/icons/providers/" +
+			"aws.svg",
 		OptionGroups: buildOptionGroups(),
 		Options:      buildOptions(),
 		Agent:        buildAgent(cfg),
