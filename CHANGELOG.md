@@ -1,5 +1,371 @@
 # Changelog
 
+## [1.4.46](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.45...v1.4.46) (2026-12-09)
+
+
+### Bug Fixes
+
+* **log:** emit aws_ssm_unreachable hint on SSM tunnel failures ([#176](https://github.com/devsy-org/devsy-provider-aws/issues/176)) ([3bfa1a5](https://github.com/devsy-org/devsy-provider-aws/commit/3bfa1a5fe9b8e31014d9069fcfd7dc6b5eec9e6d))
+
+## [1.4.45](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.44...v1.4.45) (2026-12-09)
+
+
+### Bug Fixes
+
+* **log:** restore DEVSY_DEBUG fallback for log level resolution ([#174](https://github.com/devsy-org/devsy-provider-aws/issues/174)) ([5c13d06](https://github.com/devsy-org/devsy-provider-aws/commit/5c13d063037359002d207c10a8cda07236b69cb4))
+
+## [1.4.44](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.43...v1.4.44) (2026-10-29)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/aws/aws-sdk-go-v2/service/ec2 to v1.343.0 ([#165](https://github.com/devsy-org/devsy-provider-aws/issues/165)) ([76b28b4](https://github.com/devsy-org/devsy-provider-aws/commit/76b28b40cf9ad959f995395550aa80e5f363377b))
+
+## [1.4.43](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.42...v1.4.43) (2026-10-27)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#163](https://github.com/devsy-org/devsy-provider-aws/issues/163)) ([0b98568](https://github.com/devsy-org/devsy-provider-aws/commit/0b985680a9d250074c4a7597be87e1f6b3348382))
+
+## [1.4.42](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.41...v1.4.42) (2026-10-27)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#160](https://github.com/devsy-org/devsy-provider-aws/issues/160)) ([c9b11a2](https://github.com/devsy-org/devsy-provider-aws/commit/c9b11a20509d38482e4b34f061f6c1c5f1472257))
+
+## [1.4.41](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.40...v1.4.41) (2026-10-23)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#156](https://github.com/devsy-org/devsy-provider-aws/issues/156)) ([eb6e193](https://github.com/devsy-org/devsy-provider-aws/commit/eb6e193e0ea5710166e4307553988f58136de599))
+
+## [1.4.40](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.39...v1.4.40) (2026-10-21)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/aws/aws-sdk-go-v2/service/ec2 to v1.340.0 ([#153](https://github.com/devsy-org/devsy-provider-aws/issues/153)) ([c743940](https://github.com/devsy-org/devsy-provider-aws/commit/c74394051874bfb524364ee6e9674df215b2f049))
+
+## [1.4.39](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.38...v1.4.39) (2026-10-20)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/devsy-org/devsy to v1.24.0 ([#146](https://github.com/devsy-org/devsy-provider-aws/issues/146)) ([4a35b31](https://github.com/devsy-org/devsy-provider-aws/commit/4a35b3138668ad0d8486e986bd55270554380bf2))
+
+## [1.4.38](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.37...v1.4.38) (2026-10-15)
+
+
+### Bug Fixes
+
+* **deps:** update module golang.org/x/crypto to v0.58.0 ([#136](https://github.com/devsy-org/devsy-provider-aws/issues/136)) ([5140108](https://github.com/devsy-org/devsy-provider-aws/commit/5140108c238a5287a721454f2373e0dde48994f8))
+
+## [1.4.37](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.36...v1.4.37) (2026-10-15)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/devsy-org/devsy to v1.23.2 ([#134](https://github.com/devsy-org/devsy-provider-aws/issues/134)) ([5b49efd](https://github.com/devsy-org/devsy-provider-aws/commit/5b49efd3d0b21f7d975b0a890d50f5c7bb01b061))
+
+## [1.4.36](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.35...v1.4.36) (2026-10-15)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#132](https://github.com/devsy-org/devsy-provider-aws/issues/132)) ([8716f53](https://github.com/devsy-org/devsy-provider-aws/commit/8716f533474be7fe42fb54c8b1fdd9f18f60cbb3))
+
+## [1.4.35](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.34...v1.4.35) (2026-10-15)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/stretchr/testify to v1.12.1 ([#130](https://github.com/devsy-org/devsy-provider-aws/issues/130)) ([597f444](https://github.com/devsy-org/devsy-provider-aws/commit/597f444d5dd51c3faaf3e281e71291cc5e0384cb))
+
+## [1.4.34](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.33...v1.4.34) (2026-10-15)
+
+
+### Bug Fixes
+
+* **deps:** update module al.essio.dev/pkg/shellescape to v1.6.1 ([#128](https://github.com/devsy-org/devsy-provider-aws/issues/128)) ([6f10cb1](https://github.com/devsy-org/devsy-provider-aws/commit/6f10cb1fd7d27dd158ec4947a02d3417a7ba6000))
+
+## [1.4.33](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.32...v1.4.33) (2026-08-18)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/aws/aws-sdk-go-v2/service/ec2 to v1.321.3 ([#117](https://github.com/devsy-org/devsy-provider-aws/issues/117)) ([8d83ff8](https://github.com/devsy-org/devsy-provider-aws/commit/8d83ff879820a5579abb97ab6f79177672369ce4))
+* **deps:** update module github.com/stretchr/testify to v1.12.0 ([#116](https://github.com/devsy-org/devsy-provider-aws/issues/116)) ([19a75b3](https://github.com/devsy-org/devsy-provider-aws/commit/19a75b391716ffadd810d25ad686a42f02e48dfd))
+
+## [1.4.32](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.31...v1.4.32) (2026-08-16)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#113](https://github.com/devsy-org/devsy-provider-aws/issues/113)) ([605d6be](https://github.com/devsy-org/devsy-provider-aws/commit/605d6be3c496f4bc3ff3445b8db65875b825cc55))
+
+## [1.4.31](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.30...v1.4.31) (2026-08-12)
+
+
+### Bug Fixes
+
+* **deps:** update module golang.org/x/crypto to v0.55.0 ([#111](https://github.com/devsy-org/devsy-provider-aws/issues/111)) ([c15379f](https://github.com/devsy-org/devsy-provider-aws/commit/c15379fe27fd41b7ffe1a4c6ee2f7b29582ed892))
+
+## [1.4.30](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.29...v1.4.30) (2026-08-10)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#109](https://github.com/devsy-org/devsy-provider-aws/issues/109)) ([a8342dd](https://github.com/devsy-org/devsy-provider-aws/commit/a8342ddd27552339660e5f58dcabe46e41e809f4))
+
+## [1.4.29](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.28...v1.4.29) (2026-08-09)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/devsy-org/devsy to v1.15.0 ([#107](https://github.com/devsy-org/devsy-provider-aws/issues/107)) ([8f6694e](https://github.com/devsy-org/devsy-provider-aws/commit/8f6694efb82595c80b41faca38f3fd2239c356d5))
+
+## [1.4.28](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.27...v1.4.28) (2026-08-07)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/aws/aws-sdk-go-v2/service/ec2 to v1.320.0 ([#104](https://github.com/devsy-org/devsy-provider-aws/issues/104)) ([fe85fe4](https://github.com/devsy-org/devsy-provider-aws/commit/fe85fe4b9d2339c1e8c35e7d11046466c406040e))
+
+## [1.4.27](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.26...v1.4.27) (2026-08-05)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#102](https://github.com/devsy-org/devsy-provider-aws/issues/102)) ([f1adc10](https://github.com/devsy-org/devsy-provider-aws/commit/f1adc105039c34843b8eea5518b64feae2734d3a))
+
+## [1.4.26](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.25...v1.4.26) (2026-08-04)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#100](https://github.com/devsy-org/devsy-provider-aws/issues/100)) ([7ad7723](https://github.com/devsy-org/devsy-provider-aws/commit/7ad77237638ac6d8492e0bf04bb1c2c95e66b30b))
+
+## [1.4.25](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.24...v1.4.25) (2026-08-04)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/devsy-org/devsy to v1.14.1 ([#98](https://github.com/devsy-org/devsy-provider-aws/issues/98)) ([3574838](https://github.com/devsy-org/devsy-provider-aws/commit/3574838d1e3070fd7d4fd711adf2322bbb096440))
+
+## [1.4.24](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.23...v1.4.24) (2026-08-04)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/devsy-org/devsy to v1.14.0 ([#96](https://github.com/devsy-org/devsy-provider-aws/issues/96)) ([ebe23eb](https://github.com/devsy-org/devsy-provider-aws/commit/ebe23eb04e5dc90cf9b7f1080bf2537e115dd8c4))
+
+## [1.4.23](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.22...v1.4.23) (2026-08-03)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/devsy-org/devsy to v1.13.0 ([#94](https://github.com/devsy-org/devsy-provider-aws/issues/94)) ([92f86b7](https://github.com/devsy-org/devsy-provider-aws/commit/92f86b78fb67b53e94194a70eee6a3a7c0280702))
+
+## [1.4.22](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.21...v1.4.22) (2026-07-31)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/devsy-org/devsy to v1.12.1 ([#92](https://github.com/devsy-org/devsy-provider-aws/issues/92)) ([1714be7](https://github.com/devsy-org/devsy-provider-aws/commit/1714be7f098f2275d964d6f6a381a94a0370bdf4))
+
+## [1.4.21](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.20...v1.4.21) (2026-07-31)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#90](https://github.com/devsy-org/devsy-provider-aws/issues/90)) ([eb34511](https://github.com/devsy-org/devsy-provider-aws/commit/eb345117ec3a37d3acc387ce3e4d4578cd94bd42))
+
+## [1.4.20](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.19...v1.4.20) (2026-07-30)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/aws/aws-sdk-go-v2/service/iam to v1.57.0 ([#88](https://github.com/devsy-org/devsy-provider-aws/issues/88)) ([2bbe2e9](https://github.com/devsy-org/devsy-provider-aws/commit/2bbe2e9eaaa19e9d2d869d5335bbdaa8665e159f))
+
+## [1.4.19](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.18...v1.4.19) (2026-07-29)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#85](https://github.com/devsy-org/devsy-provider-aws/issues/85)) ([eeb5730](https://github.com/devsy-org/devsy-provider-aws/commit/eeb573011f70f3f2bafb9ea18bb64b6f53cd6c4e))
+
+## [1.4.18](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.17...v1.4.18) (2026-07-29)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/devsy-org/devsy to v1.12.0 ([#83](https://github.com/devsy-org/devsy-provider-aws/issues/83)) ([f3288ca](https://github.com/devsy-org/devsy-provider-aws/commit/f3288ca343542aee405541f647eaad0cc5a6e0d8))
+
+## [1.4.17](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.16...v1.4.17) (2026-07-29)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/devsy-org/devsy to v1.11.2 ([#80](https://github.com/devsy-org/devsy-provider-aws/issues/80)) ([b3678f7](https://github.com/devsy-org/devsy-provider-aws/commit/b3678f7ecb79b97a7495eedd235da8d26ea76c40))
+
+## [1.4.16](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.15...v1.4.16) (2026-07-28)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#78](https://github.com/devsy-org/devsy-provider-aws/issues/78)) ([e31c94d](https://github.com/devsy-org/devsy-provider-aws/commit/e31c94dee07611942d1dd4978b255e8e6803cbe2))
+
+## [1.4.15](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.14...v1.4.15) (2026-07-28)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/devsy-org/devsy to v1.11.0 ([#76](https://github.com/devsy-org/devsy-provider-aws/issues/76)) ([aa02802](https://github.com/devsy-org/devsy-provider-aws/commit/aa02802856342a2a4cd44f27578860de057496ae))
+
+## [1.4.14](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.13...v1.4.14) (2026-07-26)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/devsy-org/devsy to v1.10.0 ([#74](https://github.com/devsy-org/devsy-provider-aws/issues/74)) ([c1612ff](https://github.com/devsy-org/devsy-provider-aws/commit/c1612ff65c014db38ce5229c5829633f7da1928d))
+
+## [1.4.13](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.12...v1.4.13) (2026-07-23)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/aws/aws-sdk-go-v2/service/route53 to v1.65.2 ([#72](https://github.com/devsy-org/devsy-provider-aws/issues/72)) ([b51582d](https://github.com/devsy-org/devsy-provider-aws/commit/b51582d4316f890c3c22f96c68c7a0e5858e15c5))
+
+## [1.4.12](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.11...v1.4.12) (2026-07-22)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/aws/aws-sdk-go-v2/service/route53 to v1.65.1 ([#70](https://github.com/devsy-org/devsy-provider-aws/issues/70)) ([8b82f45](https://github.com/devsy-org/devsy-provider-aws/commit/8b82f453a301d659e4bb6cb75b4f06ab0b8ad690))
+
+## [1.4.11](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.10...v1.4.11) (2026-07-21)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#68](https://github.com/devsy-org/devsy-provider-aws/issues/68)) ([e73ed79](https://github.com/devsy-org/devsy-provider-aws/commit/e73ed794bd846b3b3a3fb4a98897d77213ce916e))
+
+## [1.4.10](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.9...v1.4.10) (2026-07-14)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#62](https://github.com/devsy-org/devsy-provider-aws/issues/62)) ([519282f](https://github.com/devsy-org/devsy-provider-aws/commit/519282ff913fb0da2c82fe5002f2a2d856ee12fd))
+
+## [1.4.9](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.8...v1.4.9) (2026-07-11)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/aws/aws-sdk-go-v2/service/ec2 to v1.316.0 ([#59](https://github.com/devsy-org/devsy-provider-aws/issues/59)) ([0dcee7f](https://github.com/devsy-org/devsy-provider-aws/commit/0dcee7f6b622f0a2579abdd50d960311bd9b7ff7))
+
+## [1.4.8](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.7...v1.4.8) (2026-07-09)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/aws/aws-sdk-go-v2/service/ec2 to v1.315.0 ([#57](https://github.com/devsy-org/devsy-provider-aws/issues/57)) ([bc4851b](https://github.com/devsy-org/devsy-provider-aws/commit/bc4851b99c4d1009fbc968c3bd3b215f3c9ff92b))
+
+## [1.4.7](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.6...v1.4.7) (2026-07-09)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#55](https://github.com/devsy-org/devsy-provider-aws/issues/55)) ([cd36ef0](https://github.com/devsy-org/devsy-provider-aws/commit/cd36ef0196dc9e92ef321cc9fc352a41107e377e))
+
+## [1.4.6](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.5...v1.4.6) (2026-07-08)
+
+
+### Bug Fixes
+
+* **deps:** update module golang.org/x/crypto to v0.54.0 ([#53](https://github.com/devsy-org/devsy-provider-aws/issues/53)) ([fe5f418](https://github.com/devsy-org/devsy-provider-aws/commit/fe5f418c58e811f2476e541bcf222dab08ee3053))
+* prevent AWS profile from interfering with explicit credentials ([#52](https://github.com/devsy-org/devsy-provider-aws/issues/52)) ([ee26893](https://github.com/devsy-org/devsy-provider-aws/commit/ee268938b5dda9a54483a7350a7527b3bbdc8612))
+
+## [1.4.5](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.4...v1.4.5) (2026-07-08)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/aws/aws-sdk-go-v2/service/ec2 to v1.314.0 ([#50](https://github.com/devsy-org/devsy-provider-aws/issues/50)) ([9150990](https://github.com/devsy-org/devsy-provider-aws/commit/915099040d24fabe0729f7c11ad1a57112b44034))
+
+## [1.4.4](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.3...v1.4.4) (2026-07-08)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/aws/aws-sdk-go-v2/service/ec2 to v1.313.0 ([#48](https://github.com/devsy-org/devsy-provider-aws/issues/48)) ([50794b3](https://github.com/devsy-org/devsy-provider-aws/commit/50794b34a02c8b5f9fd4523b3a28067556337bea))
+
+## [1.4.3](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.2...v1.4.3) (2026-07-06)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#46](https://github.com/devsy-org/devsy-provider-aws/issues/46)) ([7f7f194](https://github.com/devsy-org/devsy-provider-aws/commit/7f7f194425ec5d2b292329ce9d5502956840e33d))
+
+## [1.4.2](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.1...v1.4.2) (2026-07-01)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#44](https://github.com/devsy-org/devsy-provider-aws/issues/44)) ([be2730d](https://github.com/devsy-org/devsy-provider-aws/commit/be2730d211152233141423c3f9c6171ff07546e4))
+
+## [1.4.1](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.0...v1.4.1) (2026-07-01)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/devsy-org/devsy to v1.9.8 ([#42](https://github.com/devsy-org/devsy-provider-aws/issues/42)) ([6d6fa4e](https://github.com/devsy-org/devsy-provider-aws/commit/6d6fa4e47001b802955c2ae7f415ab8516b3e4fd))
+
+## [1.4.0](https://github.com/devsy-org/devsy-provider-aws/compare/v1.3.4...v1.4.0) (2026-07-01)
+
+
+### Features
+
+* Kubernetes (K3s) deployment mode ([#37](https://github.com/devsy-org/devsy-provider-aws/issues/37)) ([633e997](https://github.com/devsy-org/devsy-provider-aws/commit/633e99756f749d3502410ca619537f67929c373e))
+
+## [1.3.4](https://github.com/devsy-org/devsy-provider-aws/compare/v1.3.3...v1.3.4) (2026-06-30)
+
+
+### Bug Fixes
+
+* **deps:** update module github.com/aws/aws-sdk-go-v2/service/ec2 to v1.310.0 ([#38](https://github.com/devsy-org/devsy-provider-aws/issues/38)) ([bc88721](https://github.com/devsy-org/devsy-provider-aws/commit/bc887215b1312bfecb1b8414320cd82195db16e2))
+
+## [1.3.3](https://github.com/devsy-org/devsy-provider-aws/compare/v1.3.2...v1.3.3) (2026-06-30)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#32](https://github.com/devsy-org/devsy-provider-aws/issues/32)) ([fe9630d](https://github.com/devsy-org/devsy-provider-aws/commit/fe9630d5290e8f9afeb825067c3578bbf037c3f6))
+
+## [1.3.2](https://github.com/devsy-org/devsy-provider-aws/compare/v1.3.1...v1.3.2) (2026-06-27)
+
+
+### Bug Fixes
+
+* **deps:** update module golang.org/x/crypto to v0.53.0 ([#26](https://github.com/devsy-org/devsy-provider-aws/issues/26)) ([46eaf25](https://github.com/devsy-org/devsy-provider-aws/commit/46eaf256110c4a210ed8629811b077aaa30f02fe))
+
+## [1.3.1](https://github.com/devsy-org/devsy-provider-aws/compare/v1.3.0...v1.3.1) (2026-06-27)
+
+
+### Bug Fixes
+
+* **deps:** update aws-sdk-go-v2 monorepo ([#24](https://github.com/devsy-org/devsy-provider-aws/issues/24)) ([7aa8770](https://github.com/devsy-org/devsy-provider-aws/commit/7aa87707dd09579092929e660203a1adbe5b41fb))
+
+## [1.3.0](https://github.com/devsy-org/devsy-provider-aws/compare/v1.2.0...v1.3.0) (2026-06-26)
+
+
+### Miscellaneous Chores
+
+* release 1.3.0 ([#20](https://github.com/devsy-org/devsy-provider-aws/issues/20)) ([e8ff658](https://github.com/devsy-org/devsy-provider-aws/commit/e8ff6584807b3bcd00c583783d89b82f3479ca6a))
+
 ## [1.2.0](https://github.com/devsy-org/devsy-provider-aws/compare/v1.1.0...v1.2.0) (2026-05-31)
 
 

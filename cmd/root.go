@@ -1,15 +1,17 @@
 package cmd
 
 import (
+	"errors"
 	"os"
 	"os/exec"
 
+	"github.com/devsy-org/devsy/logging"
 	"github.com/devsy-org/devsy/pkg/log"
 	"github.com/spf13/cobra"
 	"golang.org/x/crypto/ssh"
 )
 
-// NewRootCmd returns a new root command
+// NewRootCmd returns a new root command.
 func NewRootCmd() *cobra.Command {
 	awsCmd := &cobra.Command{
 		Use:           "devsy-provider-aws",
@@ -18,9 +20,10 @@ func NewRootCmd() *cobra.Command {
 		SilenceUsage:  true,
 
 		PersistentPreRunE: func(cobraCmd *cobra.Command, args []string) error {
-			cfg := log.Config{Verbosity: 1}
-			if os.Getenv("DEVSY_DEBUG") == "true" {
-				cfg.Debug = true
+			cfg, err := loggingConfigFromEnv()
+			if err != nil {
+				log.Init(log.Config{DefaultLevel: log.LevelInfoName, Format: "json"})
+				return err
 			}
 			log.Init(cfg)
 
@@ -29,6 +32,34 @@ func NewRootCmd() *cobra.Command {
 	}
 
 	return awsCmd
+}
+
+// loggingConfigFromEnv keeps the pre-rollout DEVSY_DEBUG=true switch working, since Core
+// still exports it to providers. An explicit DEVSY_LOG_LEVEL always wins.
+func loggingConfigFromEnv() (log.Config, error) {
+	level := os.Getenv("DEVSY_LOG_LEVEL")
+	if level == "" && os.Getenv("DEVSY_DEBUG") == "true" {
+		level = log.LevelDebugName
+	}
+	return loggingConfig(level, os.Getenv("DEVSY_LOG_FORMAT"))
+}
+
+func loggingConfig(level, format string) (log.Config, error) {
+	cfg, invalid := logging.ResolveProvider(level, format)
+	if invalid.Level {
+		return log.Config{}, errors.New("invalid DEVSY_LOG_LEVEL")
+	}
+	if invalid.Format {
+		return log.Config{}, errors.New("invalid DEVSY_LOG_FORMAT")
+	}
+	if level != "" {
+		level = logging.LevelName(cfg.Level)
+	}
+	return log.Config{
+		Level:        level,
+		DefaultLevel: log.LevelInfoName,
+		Format:       string(cfg.Format),
+	}, nil
 }
 
 // Execute adds all child commands to the root command and sets flags appropriately.
@@ -56,7 +87,7 @@ func Execute() {
 	}
 }
 
-// BuildRoot creates a new root command from the
+// BuildRoot creates a new root command from the.
 func BuildRoot() *cobra.Command {
 	rootCmd := NewRootCmd()
 

@@ -2,6 +2,7 @@ package cmd
 
 import (
 	"context"
+	"errors"
 	"fmt"
 	"net"
 	"os"
@@ -11,15 +12,16 @@ import (
 
 	"github.com/devsy-org/devsy-provider-aws/pkg/aws"
 	"github.com/devsy-org/devsy-provider-aws/pkg/options"
+	"github.com/devsy-org/devsy/pkg/log"
 	"github.com/devsy-org/devsy/pkg/ssh"
 	"github.com/spf13/cobra"
 	gossh "golang.org/x/crypto/ssh"
 )
 
-// CommandCmd holds the cmd flags
+// CommandCmd holds the cmd flags.
 type CommandCmd struct{}
 
-// NewCommandCmd defines a command
+// NewCommandCmd defines a command.
 func NewCommandCmd() *cobra.Command {
 	cmd := &CommandCmd{}
 	return &cobra.Command{
@@ -36,7 +38,7 @@ func NewCommandCmd() *cobra.Command {
 	}
 }
 
-// Run runs the command logic
+// Run runs the command logic.
 func (cmd *CommandCmd) Run(ctx context.Context, providerAws *aws.AwsProvider) error {
 	command := os.Getenv("COMMAND")
 	if command == "" {
@@ -48,7 +50,7 @@ func (cmd *CommandCmd) Run(ctx context.Context, providerAws *aws.AwsProvider) er
 		return fmt.Errorf("load private key: %w", err)
 	}
 
-	instance, err := aws.GetDevpodRunningInstance(
+	instance, err := aws.GetDevsyRunningInstance(
 		ctx,
 		providerAws.AwsConfig,
 		providerAws.Config.MachineID,
@@ -74,14 +76,14 @@ func (cmd *CommandCmd) Run(ctx context.Context, providerAws *aws.AwsProvider) er
 	})
 }
 
-// ConnectionStrategy defines how to connect to an EC2 instance
+// ConnectionStrategy defines how to connect to an EC2 instance.
 type ConnectionStrategy interface {
 	Connect(ctx context.Context, instance *aws.Machine, privateKey []byte) (*gossh.Client, error)
 	Close() error
 	Name() string
 }
 
-// baseTunnelStrategy provides common tunnel + SSH client management
+// baseTunnelStrategy provides common tunnel + SSH client management.
 type baseTunnelStrategy struct {
 	tunnel *TunnelManager
 	client *gossh.Client
@@ -102,7 +104,7 @@ func (s *baseTunnelStrategy) Name() string {
 	return s.name
 }
 
-// DirectSSHStrategy connects via direct SSH
+// DirectSSHStrategy connects via direct SSH.
 type DirectSSHStrategy struct {
 	client *gossh.Client
 }
@@ -132,7 +134,7 @@ func (s *DirectSSHStrategy) Name() string {
 	return "direct-ssh"
 }
 
-// InstanceConnectStrategy connects via EC2 Instance Connect
+// InstanceConnectStrategy connects via EC2 Instance Connect.
 type InstanceConnectStrategy struct {
 	baseTunnelStrategy
 	endpointID string
@@ -176,7 +178,7 @@ func (s *InstanceConnectStrategy) Connect(
 	return client, nil
 }
 
-// SessionManagerStrategy connects via AWS Session Manager
+// SessionManagerStrategy connects via AWS Session Manager.
 type SessionManagerStrategy struct {
 	baseTunnelStrategy
 }
@@ -199,7 +201,10 @@ func (s *SessionManagerStrategy) Connect(
 	}
 
 	s.tunnel = &TunnelManager{port: port}
-	if err := s.tunnel.Start(ctx, args); err != nil {
+	started := time.Now()
+	err = s.tunnel.Start(ctx, args)
+	logSSMStartSession(instance.InstanceID, started, err)
+	if err != nil {
 		return nil, fmt.Errorf("%s: %w", s.name, err)
 	}
 
@@ -212,7 +217,12 @@ func (s *SessionManagerStrategy) Connect(
 	return client, nil
 }
 
-// TunnelManager manages AWS CLI tunnel processes
+var (
+	errTunnelStart        = errors.New("start tunnel")
+	errTunnelPortNotReady = errors.New("tunnel port not ready")
+)
+
+// TunnelManager manages AWS CLI tunnel processes.
 type TunnelManager struct {
 	cmd    *exec.Cmd
 	port   int
@@ -222,10 +232,12 @@ type TunnelManager struct {
 func (t *TunnelManager) Start(ctx context.Context, args []string) error {
 	cancelCtx, cancel := context.WithCancel(ctx)
 	t.cancel = cancel
+	// args are internally built tunnel arguments for the fixed "aws" CLI.
+	//nolint:gosec // fixed binary, internal args
 	t.cmd = exec.CommandContext(cancelCtx, "aws", args...)
 	if err := t.cmd.Start(); err != nil {
 		cancel()
-		return fmt.Errorf("start tunnel: %w", err)
+		return fmt.Errorf("%w: %w", errTunnelStart, err)
 	}
 
 	timeoutCtx, cancelFn := context.WithTimeout(ctx, 30*time.Second)
@@ -233,13 +245,16 @@ func (t *TunnelManager) Start(ctx context.Context, args []string) error {
 
 	if err := waitForPort(timeoutCtx, t.Address()); err != nil {
 		_ = t.Close()
-		return fmt.Errorf("tunnel port not ready: %w", err)
+		return fmt.Errorf("%w: %w", errTunnelPortNotReady, err)
 	}
 	return nil
 }
 
 func (t *TunnelManager) Address() string {
-	return fmt.Sprintf("localhost:%d", t.port)
+	// Use 127.0.0.1 (not "localhost") to match the IPv4 loopback that
+	// findAvailablePort and the AWS CLI tunnel bind, so waitForPort and the SSH
+	// client do not resolve to ::1 on dual-stack hosts.
+	return fmt.Sprintf("127.0.0.1:%d", t.port)
 }
 
 func (t *TunnelManager) Close() error {
@@ -252,7 +267,7 @@ func (t *TunnelManager) Close() error {
 	return nil
 }
 
-// selectStrategy chooses the appropriate connection strategy based on config
+// selectStrategy chooses the appropriate connection strategy based on config.
 func (cmd *CommandCmd) selectStrategy(config *options.Options) ConnectionStrategy {
 	if config.UseInstanceConnectEndpoint {
 		return &InstanceConnectStrategy{endpointID: config.InstanceConnectEndpointID}
@@ -261,6 +276,29 @@ func (cmd *CommandCmd) selectStrategy(config *options.Options) ConnectionStrateg
 		return &SessionManagerStrategy{}
 	}
 	return &DirectSSHStrategy{}
+}
+
+func logSSMStartSession(instanceID string, started time.Time, err error) {
+	fields := []any{
+		"component", "provider",
+		"provider", "aws",
+		"aws_step", "ssm.start_session",
+		"duration_ms", time.Since(started).Milliseconds(),
+	}
+	if instanceID != "" {
+		fields = append(fields, "instance_id", instanceID)
+	}
+	if err == nil {
+		log.Debugw("AWS operation completed", fields...)
+		return
+	}
+	if errors.Is(err, errTunnelStart) || errors.Is(err, errTunnelPortNotReady) {
+		fields = append(fields,
+			"error_code", aws.ErrorCodeSSMUnreachable,
+			"remediation", aws.RemediationSSMUnreachable,
+		)
+	}
+	log.Errorw("AWS operation failed", fields...)
 }
 
 func waitForPort(ctx context.Context, addr string) error {
@@ -282,7 +320,7 @@ func waitForPort(ctx context.Context, addr string) error {
 }
 
 func findAvailablePort() (int, error) {
-	l, err := net.Listen("tcp", ":0")
+	l, err := net.Listen("tcp", "127.0.0.1:0")
 	if err != nil {
 		return 0, fmt.Errorf("find available port: %w", err)
 	}
