@@ -8,7 +8,7 @@ locked = true
 
 [tools]
 go = "1.26.10"
-golangci-lint = "2.15.0"
+golangci-lint = "2.16.0"
 goreleaser = "2.19.0"
 prek = "0.6.1"
 
