@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.4.47](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.46...v1.4.47) (2026-12-22)
+
+
+### Bug Fixes
+
+* correct broken provider icon URLs ([#13](https://github.com/devsy-org/devsy-provider-aws/issues/13)) ([8360260](https://github.com/devsy-org/devsy-provider-aws/commit/836026085d167ce8b5971d2630ffa527c65cb3a7))
+
 ## [1.4.46](https://github.com/devsy-org/devsy-provider-aws/compare/v1.4.45...v1.4.46) (2026-12-09)
 
 
